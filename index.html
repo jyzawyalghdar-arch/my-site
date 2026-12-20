@@ -29,4 +29,89 @@
  <section id="photos" class="tab section hidden"><h2>📸 معرض الذكريات</h2><div class="panel admin-only hidden"><label>اختاروا صور من الجهاز</label><input class="field" id="photoFiles" type="file" accept="image/*" multiple><label>وصف الصور (اختياري)</label><input class="field" id="photoCaption" placeholder="مثلاً: يوم جميل مش هيتنسي"><button class="btn" id="addPhotos">إضافة الصور</button></div><div id="photoList" class="grid gallery" style="margin-top:14px"></div></section>
  <section id="videos" class="tab section hidden"><h2>🎬 فيديوهات الذكريات</h2><div class="panel admin-only hidden"><label>عنوان الفيديو (اختياري)</label><input class="field" id="videoTitle" placeholder="مثلاً: ذكرى جميلة"><label>رابط فيديو (YouTube أو رابط مباشر)</label><input class="field" id="videoUrl" type="url" placeholder="https://..."><label>أو اختاروا ملف فيديو من الجهاز</label><input class="field" id="videoFiles" type="file" accept="video/*" multiple><button class="btn" id="addVideos">إضافة الفيديو</button></div><div id="videoList" class="grid" style="margin-top:14px"></div></section>
  <section id="music" class="tab section hidden"><h2>🎵 أغانيكم المفضلة</h2><div class="panel admin-only hidden"><label>اختاروا ملفات صوتية من الجهاز</label><input class="field" id="musicFiles" type="file" accept="audio/*" multiple><button class="btn" id="addMusic">إضافة الأغاني</button></div><div id="musicList" class="grid" style="margin-top:14px"></div></section>
- <section id="letters" class="tab section hidden"><h2>💌 جوابات الحب</h2><div class="panel admin-only hidden"><label>عنوان الجواب</label><input id="letterTitle" class="field" placeholder="إلى إ
+ <section id="letters" class="tab section hidden"><h2>💌 جوابات الحب</h2><div class="panel admin-only hidden"><label>عنوان الجواب</label><input id="letterTitle" class="field" placeholder="إلى إمبراطورتي..."><label>اكتبوا رسالتكم</label><textarea id="letterText" class="field" rows="5" placeholder="اكتب كلام من القلب..."></textarea><button class="btn" id="saveLetter">حفظ الجواب</button></div><div id="letterList" class="grid" style="margin-top:14px"></div></section>
+ <section id="memories" class="tab section hidden"><h2>📅 ذكريات وتواريخ</h2><div class="panel admin-only hidden"><label>اسم الذكرى</label><input id="memoryTitle" class="field" placeholder="أول ذكرى جميلة"><label>التاريخ</label><input id="memoryDate" class="field" type="date"><label>تفاصيل الذكرى</label><textarea id="memoryText" class="field" rows="3" placeholder="احكوا اللي حصل..."></textarea><button class="btn" id="saveMemory">إضافة الذكرى</button></div><div id="memoryList" class="grid" style="margin-top:14px"></div></section>
+ </main>
+ <footer class="footer">صُنع بحب لعمر وحبيبة <span class="heart">♥</span> · <button class="footer-btn" id="toggleEditBtn" type="button">وضع التعديل</button></footer>
+</div>
+<script>
+const PASS='28/11/2009';
+const $=id=>document.getElementById(id);
+let editMode=new URLSearchParams(location.search).get('edit')==='1';
+function applyEditMode(){
+ document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!editMode));
+ document.querySelectorAll('.del-btn').forEach(btn=>btn.classList.toggle('hidden',!editMode));
+ $('toggleEditBtn').textContent=editMode?'إنهاء التعديل':'وضع التعديل';
+}
+$('toggleEditBtn').addEventListener('click',()=>{editMode=!editMode;applyEditMode()});
+function enter(){if($('password').value===PASS){$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');applyEditMode();renderAll()}else{$('loginError').textContent='كلمة السر غير صحيحة، حاولوا مرة تانية.'}}
+$('enterBtn').addEventListener('click',enter);$('password').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
+const DB='omarHabibaDB',STORE='items';let db;
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
+async function addItem(item){await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).add(item);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function getItems(type){await openDB();return new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result.filter(x=>x.type===type).reverse());r.onerror=()=>rej(r.error)})}
+async function deleteItem(id){await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function delBtnHTML(id){return `<button class="btn secondary del-btn ${editMode?'':'hidden'}" onclick="remove(${id})">حذف</button>`}
+function getYouTubeEmbed(rawUrl){
+ try{
+  const u=new URL(rawUrl);
+  if(u.hostname.includes('youtu.be')){const id=u.pathname.replace('/','').trim();return id?`https://www.youtube.com/embed/${encodeURIComponent(id)}`:null}
+  if(u.hostname.includes('youtube.com')){
+   const v=u.searchParams.get('v');
+   if(v)return `https://www.youtube.com/embed/${encodeURIComponent(v)}`;
+   const m=u.pathname.match(/\/(shorts|embed)\/([^/?]+)/);
+   if(m)return `https://www.youtube.com/embed/${encodeURIComponent(m[2])}`;
+  }
+ }catch(e){}
+ return null;
+}
+function isSafeHttpUrl(rawUrl){
+ try{const u=new URL(rawUrl);return u.protocol==='https:'||u.protocol==='http:'}catch(e){return false}
+}
+async function remove(id){await deleteItem(id);renderAll()}
+$('addPhotos').onclick=async()=>{const files=[...$('photoFiles').files];if(!files.length)return alert('اختاروا صورة الأول');for(const f of files)await addItem({type:'photo',name:f.name,caption:$('photoCaption').value,blob:f,date:Date.now()});$('photoFiles').value='';$('photoCaption').value='';renderPhotos()};
+$('addVideos').onclick=async()=>{
+ const title=$('videoTitle').value.trim();
+ const url=$('videoUrl').value.trim();
+ const files=[...$('videoFiles').files];
+ if(!url&&!files.length)return alert('اكتبوا رابط فيديو أو اختاروا ملف فيديو الأول');
+ if(url){
+  if(!isSafeHttpUrl(url))return alert('اكتبوا رابط يبدأ بـ http:// أو https://');
+  await addItem({type:'video',kind:'url',title:title||'فيديو',url,date:Date.now()});
+ }
+ for(const f of files){
+  await addItem({type:'video',kind:'file',title:title||f.name,blob:f,date:Date.now()});
+ }
+ $('videoTitle').value='';$('videoUrl').value='';$('videoFiles').value='';
+ renderVideos();
+};
+$('addMusic').onclick=async()=>{const files=[...$('musicFiles').files];if(!files.length)return alert('اختاروا أغنية الأول');for(const f of files)await addItem({type:'music',name:f.name,blob:f,date:Date.now()});$('musicFiles').value='';renderMusic()};
+$('saveLetter').onclick=async()=>{let title=$('letterTitle').value.trim(),body=$('letterText').value.trim();if(!body)return alert('اكتبوا الرسالة الأول');await addItem({type:'letter',title:title||'جواب حب',body,date:Date.now()});$('letterTitle').value='';$('letterText').value='';renderLetters()};
+$('saveMemory').onclick=async()=>{let title=$('memoryTitle').value.trim(),body=$('memoryText').value.trim(),date=$('memoryDate').value;if(!title)return alert('اكتبوا اسم الذكرى');await addItem({type:'memory',title,body,date,dateAdded:Date.now()});$('memoryTitle').value='';$('memoryText').value='';$('memoryDate').value='';renderMemories()};
+async function renderPhotos(){const el=$('photoList'),items=await getItems('photo');el.innerHTML='';if(!items.length){el.innerHTML='<div class="empty">لسه مفيش صور — أضيفوا أول ذكرى 📷</div>';return}for(const x of items){const url=URL.createObjectURL(x.blob),d=document.createElement('div');d.className='tile';d.innerHTML=`<img src="${url}" alt="صورة من الذكريات"><p>${safe(x.caption||x.name)}</p>${delBtnHTML(x.id)}`;el.append(d)}}
+async function renderVideos(){
+ const el=$('videoList'),items=await getItems('video');el.innerHTML='';
+ if(!items.length){el.innerHTML='<div class="empty">لسه مفيش فيديوهات — أضيفوا أول فيديو 🎬</div>';return}
+ for(const x of items){
+  const d=document.createElement('div');d.className='tile';
+  let media='';
+  if(x.kind==='file'&&x.blob){
+   const u=URL.createObjectURL(x.blob);
+   media=`<video controls preload="metadata" src="${u}"></video>`;
+  }else if(x.url&&isSafeHttpUrl(x.url)){
+   const yt=getYouTubeEmbed(x.url);
+   media=yt
+    ? `<iframe src="${safe(yt)}" allowfullscreen loading="lazy"></iframe>`
+    : `<video controls preload="metadata" src="${safe(x.url)}"></video>`;
+  }
+  d.innerHTML=`<h3>🎬 ${safe(x.title||'فيديو')}</h3>${media}<div class="item-actions">${delBtnHTML(x.id)}</div>`;
+  el.append(d);
+ }
+}
+async function renderMusic(){const el=$('musicList'),items=await getItems('music');el.innerHTML='';if(!items.length){el.innerHTML='<div class="empty">أضيفوا الأغاني اللي بتحبوها 🎶</div>';return}for(const x of items){const url=URL.createObjectURL(x.blob),d=document.createElement('div');d.className='tile';d.innerHTML=`<h3>🎵 ${safe(x.name)}</h3><audio controls preload="none" src="${url}"></audio><div class="item-actions">${delBtnHTML(x.id)}</div>`;el.append(d)}}
+async function renderLetters(){const el=$('letterList'),items=await getItems('letter');el.innerHTML='';if(!items.length){el.innerHTML='<div class="empty">أول جواب حب لسه مستني كلامكم 💌</div>';return}for(const x of items){const d=document.createElement('div');d.className='tile';d.innerHTML=`<h3>💌 ${safe(x.title)}</h3><p>${safe(x.body).replace(/\n/g,'<br>')}</p>${delBtnHTML(x.id)}`;el.append(d)}}
+async function renderMemories(){const el=$('memoryList'),items=await getItems('memory');el.innerHTML='';if(!items.length){el.innerHTML='<div class="empty">ضيفوا أول تاريخ مميز ليكم ✨</div>';return}for(const x of items){const d=document.createElement('div');d.className='tile';d.innerHTML=`<h3>📅 ${safe(x.title)}</h3><p class="gold">${safe(x.date||'تاريخ غير محدد')}</p><p>${safe(x.body||'')}</p>${delBtnHTML(x.id)}`;el.append(d)}}
+async function renderAll(){await Promise.all([renderPhotos(),renderVideos(),renderMusic(),renderLetters(),renderMemories()])}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden')});
+</script></body></html>
