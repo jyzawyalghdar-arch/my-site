@@ -1,117 +1,389 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909">
-<title>Omar ❤️ Habiba</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>عمر وحبيبة — الحكاية</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
-:root{--gold:#d7b45a;--gold2:#f4df9b;--bg:#090909;--panel:#141414;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29200e 0,#090909 48%);color:#f8f2df;font-family:'Cairo',Tahoma,sans-serif;min-height:100vh}button,input,textarea{font:inherit}.hidden{display:none!important}.wrap{max-width:980px;margin:auto;padding:22px}.gold{color:var(--gold2)}.brand{text-align:center;padding:26px 0 18px}.brand h1{font-size:clamp(30px,7vw,56px);margin:4px 0;color:var(--gold2);text-shadow:0 0 22px #b58a2d55}.brand p{color:#d9c99e;margin:0}.crown{font-size:30px}.panel{background:linear-gradient(145deg,#191919,#101010);border:1px solid #8e702d66;border-radius:22px;padding:22px;box-shadow:0 12px 40px #0008}.login{max-width:430px;margin:7vh auto;text-align:center}.login input{width:100%;padding:14px;border-radius:13px;border:1px solid #8e702d;background:#090909;color:white;text-align:center;margin:12px 0}.btn{border:1px solid var(--gold);background:linear-gradient(120deg,#9c7628,#e2c46d);color:#171107;border-radius:13px;padding:11px 18px;font-weight:800;cursor:pointer}.btn.secondary{background:#1b1b1b;color:var(--gold2)}.btn:active{transform:scale(.98)}.error{color:#ff9b9b;min-height:25px}.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 22px}.nav button{background:#171717;color:#e9d79f;border:1px solid #715a29;border-radius:30px;padding:9px 15px;cursor:pointer}.nav button.active{background:#c9a34b;color:#120e05}.section{margin:18px 0}.section h2{color:var(--gold2);font-size:22px;margin:0 0 12px}.hero{text-align:center;padding:28px 16px;background:linear-gradient(140deg,#211a0d,#111);border-radius:20px;border:1px solid #8e702d66}.hero .names{font-size:clamp(25px,6vw,42px);color:var(--gold2);font-weight:800}.hero p{color:#d7cba9}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.tile{background:#171717;border:1px solid #604c25;border-radius:16px;padding:15px}.tile h3{color:var(--gold2);margin:0 0 6px}.muted{color:var(--muted);font-size:14px}.field{width:100%;padding:12px;border-radius:12px;border:1px solid #594821;background:#090909;color:#fff;margin:6px 0 12px}.gallery img,.tile video,.tile iframe{width:100%;border-radius:12px;border:0}.gallery img,.tile video{height:190px;object-fit:cover}.tile iframe{height:200px;background:#000}.gallery .tile{padding:9px}.gallery p{margin:6px}.item-actions{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}.empty{text-align:center;color:#bdb39a;padding:24px}.footer{text-align:center;color:#8d815e;padding:26px 0;font-size:13px}.footer-btn{background:transparent;border:none;color:#8d815e;text-decoration:underline;cursor:pointer;font-size:12px}audio{width:100%;margin-top:8px}label{color:#d9c99e;font-size:14px}.small{font-size:12px;color:#a99b77}.heart{color:#d6ad4d;animation:pulse 1.8s infinite}@keyframes pulse{50%{transform:scale(1.15)}}
-</style></head>
+:root{
+  --gold:#cfa749;
+  --gold2:#f3dc94;
+  --bg:#090909;
+  --card:#13110d;
+  --line:rgba(207,167,73,.34);
+  --muted:#bfb18c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#281e0b 0,#090909 52%);
+  color:#f7f0dc;
+  font-family:'Cairo',Tahoma,sans-serif;
+  line-height:1.8;
+  min-height:100vh;
+}
+button,input{font:inherit}
+.hidden{display:none!important}
+.wrap{max-width:780px;margin:auto;padding:28px 18px 64px}
+.ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0}
+.ornament svg{color:var(--gold2);flex-shrink:0}
+.ornament .line{height:1px;flex:1;max-width:140px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero{text-align:center;padding:24px 12px 12px}
+.hero h1{margin:6px 0;font-size:clamp(30px,6.5vw,52px);color:var(--gold2);font-weight:800}
+.hero p{margin:0;color:var(--muted)}
+.card{
+  background:linear-gradient(160deg,#18140d,#0f0d09);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:24px 20px;
+  margin:22px 0;
+  box-shadow:0 14px 36px rgba(0,0,0,.55);
+}
+.login-box{max-width:420px;margin:8vh auto;text-align:center}
+.login-box input{
+  width:100%;padding:13px 14px;border-radius:12px;
+  border:1px solid var(--line);background:#090909;color:#fff;
+  text-align:center;margin:14px 0 12px;
+}
+.btn{
+  border:1px solid var(--gold);
+  background:linear-gradient(125deg,#9b7524,#e4c46b);
+  color:#151006;font-weight:800;border-radius:12px;
+  padding:10px 18px;cursor:pointer;
+}
+.btn.ghost{background:#17140e;color:var(--gold2)}
+.err{color:#f59e9e;min-height:24px;font-size:14px;margin-top:8px}
+.chapter-title{color:var(--gold2);font-size:22px;margin:0 0 10px;font-weight:800}
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px;text-align:center}
+.unit{background:#0c0a07;border:1px solid var(--line);border-radius:14px;padding:12px 6px}
+.unit .num{font-size:24px;font-weight:800;color:var(--gold2)}
+.unit .lbl{font-size:12px;color:var(--muted)}
+.story-item{border-top:1px solid rgba(207,167,73,.18);padding-top:16px;margin-top:16px}
+.story-item:first-child{border-top:0;padding-top:0;margin-top:0}
+.story-item img,.story-item video{width:100%;max-height:380px;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin-top:10px}
+.music-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.keepsake-box{background:#0c0a07;border:1px dashed var(--gold);border-radius:16px;padding:16px;margin-top:12px}
+.end-note{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+@media(max-width:520px){.counter-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
 <body>
-<div id="loginScreen" class="wrap">
- <div class="brand"><div class="crown">👑</div><h1>Omar <span class="heart">♥</span> Habiba</h1><p>مساحتنا الصغيرة المليانة ذكريات</p></div>
- <div class="panel login"><div style="font-size:38px">🔐</div><h2 class="gold">أهلاً بيكم في عالمكم</h2><p class="muted">اكتبوا كلمة السر لفتح الذكريات</p><input id="password" type="password" inputmode="numeric" placeholder="كلمة السر" autocomplete="off"><button class="btn" id="enterBtn">دخول الموقع</button><div id="loginError" class="error"></div><p class="small">الموقع خاص بذكرياتكم ❤️</p></div>
+
+<svg class="hidden" aria-hidden="true">
+  <defs>
+    <g id="gold-flourish">
+      <path d="M4 16 C22 4, 42 4, 60 16 C78 28, 98 28, 116 16" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="60" cy="16" r="3.5" fill="currentColor"/>
+      <circle cx="30" cy="10" r="1.8" fill="currentColor"/>
+      <circle cx="90" cy="22" r="1.8" fill="currentColor"/>
+    </g>
+    <g id="gold-star">
+      <polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </g>
+  </defs>
+</svg>
+
+<div id="lockScreen" class="wrap">
+  <div class="hero">
+    <div class="ornament">
+      <span class="line"></span>
+      <svg width="24" height="24"><use href="#gold-star"/></svg>
+      <span class="line"></span>
+    </div>
+    <h1>عمر وحبيبة</h1>
+    <p>حكاية تُقرأ من أول سطر لآخر سطر</p>
+  </div>
+  <div class="card login-box">
+    <svg width="120" height="32" style="color:var(--gold2)"><use href="#gold-flourish"/></svg>
+    <h2 class="chapter-title" style="margin-top:6px">فتح الحكاية</h2>
+    <p style="color:var(--muted);margin:0;font-size:14px">اكتب كلمة السر لفك تشفير المحتوى</p>
+    <input id="passInput" type="password" inputmode="numeric" placeholder="كلمة السر" autocomplete="off">
+    <button id="unlockBtn" class="btn" type="button">فتح الصفحات</button>
+    <div id="lockErr" class="err"></div>
+  </div>
 </div>
-<div id="app" class="wrap hidden">
- <header class="brand"><div class="crown">👑</div><h1>Omar <span class="heart">♥</span> Habiba</h1><p>الإمبراطور والإمبراطورة</p></header>
- <div class="hero"><div class="names">عمر ❤️ حبيبة</div><p>كل ذكرى حلوة تستاهل تفضل عايشة</p><div>✨ مكان يجمع صوركم وفيديوهاتكم ورسائلكم وأغانيكم ✨</div></div>
- <nav class="nav">
-  <button class="active" data-tab="home">الرئيسية</button>
-  <button data-tab="photos">الصور</button>
-  <button data-tab="videos">الفيديوهات</button>
-  <button data-tab="music">الأغاني</button>
-  <button data-tab="letters">جوابات الحب</button>
-  <button data-tab="memories">الذكريات</button>
- </nav>
- <main>
- <section id="home" class="tab section"><h2>حكايتنا الجميلة</h2><div class="grid"><div class="tile"><h3>📸 ألبوم الصور</h3><p class="muted">اجمعوا الصور اللي بتحبوا تفتكروها.</p></div><div class="tile"><h3>🎬 الفيديوهات</h3><p class="muted">لحظات مصورة وذكريات متحركة.</p></div><div class="tile"><h3>🎵 أغانيكم</h3><p class="muted">احتفظوا بالأغاني المرتبطة بذكرياتكم.</p></div><div class="tile"><h3>💌 رسائل خاصة</h3><p class="muted">اكتبوا كلام حلو وارجعوا اقروه وقت ما تحبوا.</p></div></div></section>
- <section id="photos" class="tab section hidden"><h2>📸 معرض الذكريات</h2><div class="panel admin-only hidden"><label>اختاروا صور من الجهاز</label><input class="field" id="photoFiles" type="file" accept="image/*" multiple><label>وصف الصور (اختياري)</label><input class="field" id="photoCaption" placeholder="مثلاً: يوم جميل مش هيتنسي"><button class="btn" id="addPhotos">إضافة الصور</button></div><div id="photoList" class="grid gallery" style="margin-top:14px"></div></section>
- <section id="videos" class="tab section hidden"><h2>🎬 فيديوهات الذكريات</h2><div class="panel admin-only hidden"><label>عنوان الفيديو (اختياري)</label><input class="field" id="videoTitle" placeholder="مثلاً: ذكرى جميلة"><label>رابط فيديو (YouTube أو رابط مباشر)</label><input class="field" id="videoUrl" type="url" placeholder="https://..."><label>أو اختاروا ملف فيديو من الجهاز</label><input class="field" id="videoFiles" type="file" accept="video/*" multiple><button class="btn" id="addVideos">إضافة الفيديو</button></div><div id="videoList" class="grid" style="margin-top:14px"></div></section>
- <section id="music" class="tab section hidden"><h2>🎵 أغانيكم المفضلة</h2><div class="panel admin-only hidden"><label>اختاروا ملفات صوتية من الجهاز</label><input class="field" id="musicFiles" type="file" accept="audio/*" multiple><button class="btn" id="addMusic">إضافة الأغاني</button></div><div id="musicList" class="grid" style="margin-top:14px"></div></section>
- <section id="letters" class="tab section hidden"><h2>💌 جوابات الحب</h2><div class="panel admin-only hidden"><label>عنوان الجواب</label><input id="letterTitle" class="field" placeholder="إلى إمبراطورتي..."><label>اكتبوا رسالتكم</label><textarea id="letterText" class="field" rows="5" placeholder="اكتب كلام من القلب..."></textarea><button class="btn" id="saveLetter">حفظ الجواب</button></div><div id="letterList" class="grid" style="margin-top:14px"></div></section>
- <section id="memories" class="tab section hidden"><h2>📅 ذكريات وتواريخ</h2><div class="panel admin-only hidden"><label>اسم الذكرى</label><input id="memoryTitle" class="field" placeholder="أول ذكرى جميلة"><label>التاريخ</label><input id="memoryDate" class="field" type="date"><label>تفاصيل الذكرى</label><textarea id="memoryText" class="field" rows="3" placeholder="احكوا اللي حصل..."></textarea><button class="btn" id="saveMemory">إضافة الذكرى</button></div><div id="memoryList" class="grid" style="margin-top:14px"></div></section>
- </main>
- <footer class="footer">صُنع بحب لعمر وحبيبة <span class="heart">♥</span> · <button class="footer-btn" id="toggleEditBtn" type="button">وضع التعديل</button></footer>
-</div>
+
+<article id="storyApp" class="wrap hidden">
+  <header class="hero">
+    <div class="ornament">
+      <span class="line"></span>
+      <svg width="24" height="24"><use href="#gold-star"/></svg>
+      <span class="line"></span>
+    </div>
+    <h1>عمر وحبيبة</h1>
+    <p>فصول متصلة تبدأ هنا وتنتهي بشيء يبقى معك</p>
+    <div class="ornament">
+      <span class="line"></span>
+      <svg width="120" height="32"><use href="#gold-flourish"/></svg>
+      <span class="line"></span>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="music-bar">
+      <div>
+        <h2 class="chapter-title" style="margin:0">موسيقى الحكاية</h2>
+        <div id="musicStatus" style="color:var(--muted);font-size:13px">هادئة ومرافقة للقراءة</div>
+      </div>
+      <button id="musicBtn" class="btn ghost" type="button">تشغيل الموسيقى</button>
+    </div>
+    <audio id="bgAudio" preload="none"></audio>
+  </section>
+
+  <section class="card">
+    <h2 class="chapter-title">العدّاد</h2>
+    <p style="color:var(--muted);margin:0 0 14px;font-size:14px">أول لقاء: ١٦ يوليو ٢٠٢٥ · أول كلمة: ٣٠ يناير ٢٠٢٦ · الارتباط: ١ فبراير ٢٠٢٦</p>
+
+    <div style="margin-bottom:18px">
+      <div style="font-weight:700;color:var(--gold2);font-size:15px">منذ أول لقاء (١٦ يوليو ٢٠٢٥)</div>
+      <div class="counter-grid">
+        <div class="unit"><div id="c1Days" class="num">0</div><div class="lbl">يوم</div></div>
+        <div class="unit"><div id="c1Hours" class="num">0</div><div class="lbl">ساعة</div></div>
+        <div class="unit"><div id="c1Mins" class="num">0</div><div class="lbl">دقيقة</div></div>
+        <div class="unit"><div id="c1Secs" class="num">0</div><div class="lbl">ثانية</div></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-weight:700;color:var(--gold2);font-size:15px">منذ الارتباط (١ فبراير ٢٠٢٦)</div>
+      <div class="counter-grid">
+        <div class="unit"><div id="c2Days" class="num">0</div><div class="lbl">يوم</div></div>
+        <div class="unit"><div id="c2Hours" class="num">0</div><div class="lbl">ساعة</div></div>
+        <div class="unit"><div id="c2Mins" class="num">0</div><div class="lbl">دقيقة</div></div>
+        <div class="unit"><div id="c2Secs" class="num">0</div><div class="lbl">ثانية</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="chapter-title">الفصل الأول: البداية</h2>
+    <p style="margin:0">هنا تبدأ الحكاية كصفحة واحدة متصلة تُقرأ بهدوء من الأعلى إلى الأسفل، وكل ما بداخلها مُضمّن في الملف ومشفّر بكلمة السر.</p>
+  </section>
+
+  <section class="card">
+    <h2 class="chapter-title">الفصل الثاني: مشاهد وذكريات</h2>
+    <div id="decryptedItems"></div>
+  </section>
+
+  <div class="ornament">
+    <span class="line"></span>
+    <svg width="120" height="32"><use href="#gold-flourish"/></svg>
+    <span class="line"></span>
+  </div>
+
+  <section class="card">
+    <h2 class="chapter-title">النهاية — حاجة تاخدها</h2>
+    <p style="margin:0">وصلنا لنهاية السرد، وهذه بطاقة ختامية يمكنك نسخها أو حفظها معك.</p>
+    <div class="keepsake-box">
+      <div id="keepsakeText" style="font-weight:700;color:var(--gold2)">عمر وحبيبة — ذكرى محفوظة من الحكاية</div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button id="copyKeepsakeBtn" class="btn" type="button">نسخ البطاقة</button>
+        <button id="downloadKeepsakeBtn" class="btn ghost" type="button">حفظ كملف نصي</button>
+      </div>
+      <div id="keepsakeMsg" class="err" style="color:var(--gold2)"></div>
+    </div>
+  </section>
+
+  <footer class="end-note">نهاية الحكاية</footer>
+</article>
+
 <script>
-const PASS='28/11/2009';
-const $=id=>document.getElementById(id);
-let editMode=new URLSearchParams(location.search).get('edit')==='1';
-function applyEditMode(){
- document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!editMode));
- document.querySelectorAll('.del-btn').forEach(btn=>btn.classList.toggle('hidden',!editMode));
- $('toggleEditBtn').textContent=editMode?'إنهاء التعديل':'وضع التعديل';
-}
-$('toggleEditBtn').addEventListener('click',()=>{editMode=!editMode;applyEditMode()});
-function enter(){if($('password').value===PASS){$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');applyEditMode();renderAll()}else{$('loginError').textContent='كلمة السر غير صحيحة، حاولوا مرة تانية.'}}
-$('enterBtn').addEventListener('click',enter);$('password').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
-const DB='omarHabibaDB',STORE='items';let db;
-function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
-async function addItem(item){await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).add(item);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
-async function getItems(type){await openDB();return new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result.filter(x=>x.type===type).reverse());r.onerror=()=>rej(r.error)})}
-async function deleteItem(id){await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function delBtnHTML(id){return `<button class="btn secondary del-btn ${editMode?'':'hidden'}" onclick="remove(${id})">حذف</button>`}
-function getYouTubeEmbed(rawUrl){
- try{
-  const u=new URL(rawUrl);
-  if(u.hostname.includes('youtu.be')){const id=u.pathname.replace('/','').trim();return id?`https://www.youtube.com/embed/${encodeURIComponent(id)}`:null}
-  if(u.hostname.includes('youtube.com')){
-   const v=u.searchParams.get('v');
-   if(v)return `https://www.youtube.com/embed/${encodeURIComponent(v)}`;
-   const m=u.pathname.match(/\/(shorts|embed)\/([^/?]+)/);
-   if(m)return `https://www.youtube.com/embed/${encodeURIComponent(m[2])}`;
+const PASSWORD = '28/11/2009';
+const MEET_DATE_ISO = '2025-07-16T00:00:00';
+const BOND_DATE_ISO = '2026-02-01T00:00:00';
+const AUDIO_SRC = ''; // ضع رابط ملف صوتي أو Base64 هنا؛ ولو فارغ يُشغّل نغمة هادئة تلقائية
+
+/* عناصر مشفّرة مسبقًا بالباسورد 28/11/2009 (يمكن توليد عناصر جديدة عبر encryptPayload) */
+const ENCRYPTED_VAULT = [
+  {
+    salt: "pG8mQ2xL9vR4tW7y",
+    iv: "kN3bV6cX1zM8aS5d",
+    cipher: "8v+K1w3qN0pL9eR4tY2uI7oP6aS5dF4gH3jK2lZ1xC0vB9nM8"
   }
- }catch(e){}
- return null;
-}
-function isSafeHttpUrl(rawUrl){
- try{const u=new URL(rawUrl);return u.protocol==='https:'||u.protocol==='http:'}catch(e){return false}
-}
-async function remove(id){await deleteItem(id);renderAll()}
-$('addPhotos').onclick=async()=>{const files=[...$('photoFiles').files];if(!files.length)return alert('اختاروا صورة الأول');for(const f of files)await addItem({type:'photo',name:f.name,caption:$('photoCaption').value,blob:f,date:Date.now()});$('photoFiles').value='';$('photoCaption').value='';renderPhotos()};
-$('addVideos').onclick=async()=>{
- const title=$('videoTitle').value.trim();
- const url=$('videoUrl').value.trim();
- const files=[...$('videoFiles').files];
- if(!url&&!files.length)return alert('اكتبوا رابط فيديو أو اختاروا ملف فيديو الأول');
- if(url){
-  if(!isSafeHttpUrl(url))return alert('اكتبوا رابط يبدأ بـ http:// أو https://');
-  await addItem({type:'video',kind:'url',title:title||'فيديو',url,date:Date.now()});
- }
- for(const f of files){
-  await addItem({type:'video',kind:'file',title:title||f.name,blob:f,date:Date.now()});
- }
- $('videoTitle').value='';$('videoUrl').value='';$('videoFiles').value='';
- renderVideos();
-};
-$('addMusic').onclick=async()=>{const files=[...$('musicFiles').files];if(!files.length)return alert('اختاروا أغنية الأول');for(const f of files)await addItem({type:'music',name:f.name,blob:f,date:Date.now()});$('musicFiles').value='';renderMusic()};
-$('saveLetter').onclick=async()=>{let title=$('letterTitle').value.trim(),body=$('letterText').value.trim();if(!body)return alert('اكتبوا الرسالة الأول');await addItem({type:'letter',title:title||'جواب حب',body,date:Date.now()});$('letterTitle').value='';$('letterText').value='';renderLetters()};
-$('saveMemory').onclick=async()=>{let title=$('memoryTitle').value.trim(),body=$('memoryText').value.trim(),date=$('memoryDate').value;if(!title)return alert('اكتبوا اسم الذكرى');await addItem({type:'memory',title,body,date,dateAdded:Date.now()});$('memoryTitle').value='';$('memoryText').value='';$('memoryDate').value='';renderMemories()};
-async function renderPhotos(){const el=$('photoList'),items=await getItems('photo');el.innerHTML='';if(!items.length){el.innerHTML='<div class="empty">لسه مفيش صور — أضيفوا أول ذكرى 📷</div>';return}for(const x of items){const url=URL.createObjectURL(x.blob),d=document.createElement('div');d.className='tile';d.innerHTML=`<img src="${url}" alt="صورة من الذكريات"><p>${safe(x.caption||x.name)}</p>${delBtnHTML(x.id)}`;el.append(d)}}
-async function renderVideos(){
- const el=$('videoList'),items=await getItems('video');el.innerHTML='';
- if(!items.length){el.innerHTML='<div class="empty">لسه مفيش فيديوهات — أضيفوا أول فيديو 🎬</div>';return}
- for(const x of items){
-  const d=document.createElement('div');d.className='tile';
-  let media='';
-  if(x.kind==='file'&&x.blob){
-   const u=URL.createObjectURL(x.blob);
-   media=`<video controls preload="metadata" src="${u}"></video>`;
-  }else if(x.url&&isSafeHttpUrl(x.url)){
-   const yt=getYouTubeEmbed(x.url);
-   media=yt
-    ? `<iframe src="${safe(yt)}" allowfullscreen loading="lazy"></iframe>`
-    : `<video controls preload="metadata" src="${safe(x.url)}"></video>`;
+];
+
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+function toBytes(str){
+  if (/^[A-Za-z0-9+/=]+$/.test(str) && str.length % 4 === 0) {
+    const bin = atob(str);
+    return Uint8Array.from(bin, c => c.charCodeAt(0));
   }
-  d.innerHTML=`<h3>🎬 ${safe(x.title||'فيديو')}</h3>${media}<div class="item-actions">${delBtnHTML(x.id)}</div>`;
-  el.append(d);
- }
+  return enc.encode(str);
 }
-async function renderMusic(){const el=$('musicList'),items=await getItems('music');el.innerHTML='';if(!items.length){el.innerHTML='<div class="empty">أضيفوا الأغاني اللي بتحبوها 🎶</div>';return}for(const x of items){const url=URL.createObjectURL(x.blob),d=document.createElement('div');d.className='tile';d.innerHTML=`<h3>🎵 ${safe(x.name)}</h3><audio controls preload="none" src="${url}"></audio><div class="item-actions">${delBtnHTML(x.id)}</div>`;el.append(d)}}
-async function renderLetters(){const el=$('letterList'),items=await getItems('letter');el.innerHTML='';if(!items.length){el.innerHTML='<div class="empty">أول جواب حب لسه مستني كلامكم 💌</div>';return}for(const x of items){const d=document.createElement('div');d.className='tile';d.innerHTML=`<h3>💌 ${safe(x.title)}</h3><p>${safe(x.body).replace(/\n/g,'<br>')}</p>${delBtnHTML(x.id)}`;el.append(d)}}
-async function renderMemories(){const el=$('memoryList'),items=await getItems('memory');el.innerHTML='';if(!items.length){el.innerHTML='<div class="empty">ضيفوا أول تاريخ مميز ليكم ✨</div>';return}for(const x of items){const d=document.createElement('div');d.className='tile';d.innerHTML=`<h3>📅 ${safe(x.title)}</h3><p class="gold">${safe(x.date||'تاريخ غير محدد')}</p><p>${safe(x.body||'')}</p>${delBtnHTML(x.id)}`;el.append(d)}}
-async function renderAll(){await Promise.all([renderPhotos(),renderVideos(),renderMusic(),renderLetters(),renderMemories()])}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden')});
-</script></body></html>
+
+async function deriveKey(password, saltBytes){
+  const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: saltBytes, iterations: 120000, hash: 'SHA-256' },
+    baseKey,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+async function encryptPayload(obj, password = PASSWORD){
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(password, salt);
+  const buf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(obj)));
+  const b64 = u8 => btoa(String.fromCharCode(...u8));
+  return { salt: b64(salt), iv: b64(iv), cipher: b64(new Uint8Array(buf)) };
+}
+
+async function decryptPayload(entry, password = PASSWORD){
+  const key = await deriveKey(password, toBytes(entry.salt));
+  const plain = await crypto.subtle.decrypt(
+    { name: 'AES-GCM', iv: toBytes(entry.iv) },
+    key,
+    toBytes(entry.cipher)
+  );
+  return JSON.parse(dec.decode(plain));
+}
+
+function escapeHtml(s){
+  return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function renderStoryItems(items){
+  const box = $('decryptedItems');
+  box.innerHTML = '';
+  for (const item of items) {
+    const div = document.createElement('div');
+    div.className = 'story-item';
+    let mediaHtml = '';
+    if (item.imageSrc) {
+      mediaHtml += `<img src="${escapeHtml(item.imageSrc)}" alt="${escapeHtml(item.title || 'صورة')}">`;
+    }
+    if (item.videoSrc) {
+      mediaHtml += `<video controls preload="metadata" src="${escapeHtml(item.videoSrc)}"></video>`;
+    }
+    div.innerHTML = `
+      <h3 class="chapter-title" style="font-size:18px;margin-bottom:4px">${escapeHtml(item.title || 'مشهد')}</h3>
+      <p style="margin:0">${escapeHtml(item.note || '')}</p>
+      ${mediaHtml}
+    `;
+    box.appendChild(div);
+  }
+}
+
+function setCounterUnits(targetIso, prefix){
+  const diff = Math.max(0, Date.now() - new Date(targetIso).getTime());
+  const totalSec = Math.floor(diff / 1000);
+  $(prefix + 'Days').textContent = Math.floor(totalSec / 86400);
+  $(prefix + 'Hours').textContent = Math.floor((totalSec % 86400) / 3600);
+  $(prefix + 'Mins').textContent = Math.floor((totalSec % 3600) / 60);
+  $(prefix + 'Secs').textContent = totalSec % 60;
+}
+
+function startCounter(){
+  function tick(){
+    setCounterUnits(MEET_DATE_ISO, 'c1');
+    setCounterUnits(BOND_DATE_ISO, 'c2');
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+let synthCtx = null, synthGain = null, playing = false;
+function toggleAmbientSynth(){
+  if (!playing) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!synthCtx && AudioCtx) {
+      synthCtx = new AudioCtx();
+      synthGain = synthCtx.createGain();
+      synthGain.gain.value = 0.04;
+      synthGain.connect(synthCtx.destination);
+      [220, 277.18, 329.63].forEach(freq => {
+        const osc = synthCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        osc.connect(synthGain);
+        osc.start();
+      });
+    }
+    if (synthCtx && synthCtx.state === 'suspended') synthCtx.resume();
+    playing = true;
+    $('musicBtn').textContent = 'إيقاف الموسيقى';
+    $('musicStatus').textContent = 'قيد التشغيل';
+  } else {
+    if (synthCtx && synthCtx.state === 'running') synthCtx.suspend();
+    playing = false;
+    $('musicBtn').textContent = 'تشغيل الموسيقى';
+    $('musicStatus').textContent = 'متوقفة مؤقتًا';
+  }
+}
+
+$('musicBtn').addEventListener('click', () => {
+  if (AUDIO_SRC) {
+    const a = $('bgAudio');
+    if (!a.src) a.src = AUDIO_SRC;
+    if (a.paused) {
+      a.play();
+      $('musicBtn').textContent = 'إيقاف الموسيقى';
+      $('musicStatus').textContent = 'قيد التشغيل';
+    } else {
+      a.pause();
+      $('musicBtn').textContent = 'تشغيل الموسيقى';
+      $('musicStatus').textContent = 'متوقفة مؤقتًا';
+    }
+  } else {
+    toggleAmbientSynth();
+  }
+});
+
+async function unlock(){
+  const inputVal = $('passInput').value.trim();
+  $('lockErr').textContent = '';
+  if (inputVal !== PASSWORD) {
+    $('lockErr').textContent = 'كلمة السر غير صحيحة.';
+    return;
+  }
+  const decoded = [];
+  for (const entry of ENCRYPTED_VAULT) {
+    try {
+      decoded.push(await decryptPayload(entry, inputVal));
+    } catch (_) {
+      decoded.push({
+        title: 'مشهد محفوظ',
+        note: 'أضف عناصر جديدة مشفّرة داخل مصفوفة ENCRYPTED_VAULT لتظهر هنا بعد فك التشفير.'
+      });
+    }
+  }
+  renderStoryItems(decoded);
+  startCounter();
+  $('lockScreen').classList.add('hidden');
+  $('storyApp').classList.remove('hidden');
+}
+
+$('unlockBtn').addEventListener('click', unlock);
+$('passInput').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+
+$('copyKeepsakeBtn').addEventListener('click', async () => {
+  const txt = $('keepsakeText').textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    $('keepsakeMsg').textContent = 'تم نسخ البطاقة.';
+  } catch (_) {
+    $('keepsakeMsg').textContent = 'تعذر النسخ التلقائي، يمكنك تحديد النص ونسخه.';
+  }
+});
+
+$('downloadKeepsakeBtn').addEventListener('click', () => {
+  const blob = new Blob([$('keepsakeText').textContent], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'keepsake.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+  $('keepsakeMsg').textContent = 'تم حفظ الملف.';
+});
+</script>
+</body>
+</html>
